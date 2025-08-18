@@ -9,9 +9,9 @@ import java.util.concurrent.Semaphore;
 Semaphore semaphore = new Semaphore(3);
 void main() throws InterruptedException {
 
-    semaphore.acquire();
+    semaphore.acquire(2);
+    //NOTE: acquire and release are not tied to individual threads
 
-    //reclaim a permit:
-    semaphore.release();
-    System.out.println(semaphore.availablePermits()); // number of available permits decreases
+
+    System.out.println(semaphore.availablePermits());
 }
