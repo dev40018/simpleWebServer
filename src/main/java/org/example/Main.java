@@ -7,6 +7,8 @@ import java.util.concurrent.Semaphore;
  */
 
 Semaphore semaphore = new Semaphore(3);
-void main() {
-    System.out.println(semaphore.availablePermits());
+void main() throws InterruptedException {
+    //acquire one of these permits
+    semaphore.acquire(); // note: its going to throw an exception, it has blocking behavior
+    System.out.println(semaphore.availablePermits()); // number of available permits decreases
 }
