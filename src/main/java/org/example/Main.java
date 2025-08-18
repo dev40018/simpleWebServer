@@ -1,7 +1,12 @@
+import java.util.concurrent.Semaphore;
 
 
+/*
+    first: create instance of a semaphore
+    NOTE: new Semaphore(arg); arg: number of threads that are going to access a resource
+ */
 
-//Welcome to the new Java World Era with (Run this with: java --enable-preview Main.java)
+Semaphore semaphore = new Semaphore(3);
 void main() {
-    System.out.println("HI");
+    System.out.println(semaphore.availablePermits());
 }
